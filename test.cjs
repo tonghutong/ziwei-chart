@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+global.self=global;
+const {astro}=require('./vendor/iztro-2.6.5.min.js');
+const {chart,parseInput}=require('./app.js');
+for (const [time,index] of [['00:00',0],['00:59',0],['01:00',1],['03:00',2],['22:59',11],['23:00',12],['23:59',12]]) assert.equal(parseInput('2000-08-16',time,'女').index,index);
+for (const [date,time] of [['2001-02-29','12:00'],['2000-13-01','12:00'],['2000-02-00','12:00'],['2000-08-16','24:00'],['0001-01-01','12:00']]) assert.throws(()=>parseInput(date,time,'女'));
+const c=chart(astro,'2000-08-16','03:30','女');
+assert.equal(c.lunarDate,'二〇〇〇年七月十七');
+assert.equal(c.earthlyBranchOfSoulPalace,'午');
+assert.equal(c.earthlyBranchOfBodyPalace,'戌');
+assert.equal(c.fiveElementsClass,'木三局');
+assert.equal(c.palaces.length,12);
+assert.equal(new Set(c.palaces.map(p=>p.name)).size,12);
+assert.equal(c.palaces.filter(p=>p.isBodyPalace).length,1);
+assert.ok(c.palaces.find(p=>p.name==='财帛').majorStars.some(s=>s.name==='武曲'&&s.mutagen==='权'));
+assert.equal(chart(astro,'2000-02-29','23:00','男').palaces.length,12);
+console.log('PASS: astrology-engine integration, 12 palaces, stable reference chart, invalid input and birth-hour boundaries');

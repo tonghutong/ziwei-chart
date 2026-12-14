@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>紫微斗数 · 本命排盘</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./vendor/iztro-2.6.5.min.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">传统文化 · 本地工具</p><h1>紫微斗数 · 本命排盘</h1><p>输入出生日期和时辰，查看十二宫、主辅星、生年四化与大限。数据只在当前页面计算，不上传、不保存。</p></header>
+<form id="birth">
+  <label>公历出生日期<input id="date" type="date" min="1901-02-19" max="2099-12-31" required></label>
+  <label>出生当地钟表时间<input id="time" type="time" required></label>
+  <label>传统排盘性别<select id="gender" required><option value="">请选择</option><option>男</option><option>女</option></select></label>
+  <div class="buttons"><button type="submit">排本命盘</button><button type="button" id="demo">填入示例</button></div>
+  <p class="help">未校正真太阳时、时区或夏令时；如需校正，请先换算再输入。00:00–00:59 是早子时，23:00–23:59 是晚子时；闰月与晚子时依 iztro 默认规则。</p>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="result" hidden aria-label="排盘结果">
+  <h2>本命盘</h2><p id="meta"></p>
+  <div class="grid" id="palaces"></div>
+  <article id="details" tabindex="-1"></article>
+</section>
+<footer>本工具复现传统排盘规则，并不能科学预测事件、运势或健康，不用于医疗、投资等现实决策。不同流派或排盘口径可能得出不同结果。<br><a href="https://github.com/SylarLong/iztro" rel="noreferrer">排盘引擎 iztro 2.6.5（MIT）</a></footer>
+</main>
+</body></html>
